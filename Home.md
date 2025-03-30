@@ -1,88 +1,133 @@
-# 📚 Termux AI Assistant Wiki
+# 📚 Termux AI Assistant Wiki (v2.0)
 
-## 🏠 Home
-**Your Terminal AI Companion**  
-Access cutting-edge AI models directly in Termux with this lightweight, privacy-focused assistant.
+## 🌟 Core Features
+- **10 Free AI Models** via OpenRouter API
+- **Interactive Terminal UI** with color support
+- **Encrypted API Key Storage** in `~/.config/termux_assistant/`
+- **Conversation History** with timestamp
+- **No Root Required**
 
 ## 🚀 Installation
-### One-Command Install (Recommended)
 ```bash
 curl -sL https://is.gd/Termux_Ai | bash
 ```
-
-### What This Installs:
-- Core script (`termux-ai`)
-- Dependencies (curl, jq, bc)
-- Config directory at `~/.config/termux_assistant`
-
-## 🖥️ Basic Usage
-### Starting the Assistant
-```bash
-termux-ai
-```
-
-### Main Menu Options
-| Option | Description |
-|--------|-------------|
-| 1      | Start Chat Session |
-| 2      | Settings Configuration |
-| 3      | View Conversation History |
-| 4      | Exit |
-
-## ⚙️ Configuration
-### First-Time Setup
-1. Run `termux-ai`
-2. Select **Option 2** (Settings)
-3. Choose **API Key** and enter your OpenRouter key
-
-### Config File Location
-`~/.config/termux_assistant/config`  
-*(Stores model preferences and settings)*
-
-## 🤖 Supported Models
-| Model | Type | Best For |
-|-------|------|----------|
-| Deepseek R1 | General Purpose | Everyday queries |
-| Qwen 2.5 VL 32B | Multimodal | Complex questions |
-| Gemma 3 27B | Lightweight | Fast responses |
-| Mistral Small | Instruction-tuned | Task completion |
-
-## 🔍 Troubleshooting
-### Common Issues
-- **Blank Responses**: Verify API key in settings
-- **Installation Errors**: Run `pkg update && pkg upgrade` first
-- **Connection Issues**: Check Termux network permissions
-
-### Error Messages
-| Message | Solution |
-|---------|----------|
-| "Invalid API Key" | Re-enter key at `Settings > API Key` |
-| "Model Unavailable" | Try a different model |
-| "No History Found" | Start a new chat session |
-
-## ❓ FAQ
-### Is my data stored online?
-No - all conversations are local to your device.
-
-### Can I use multiple API keys?
-Currently supports one active OpenRouter key.
-
-### How to reset everything?
-Delete the `~/.config/termux_assistant` directory.
-
-## 📈 Advanced Features
-### Keyboard Shortcuts
-| Key | Action |
-|-----|--------|
-| Ctrl+C | Exit current session |
-| ↑/↓ | Navigate history |
-
-### History Management
-View previous conversations at any time via Main Menu Option 3.
+*Auto-installs dependencies:*
+- `curl` - API requests
+- `jq` - JSON processing
+- `bc` - Math calculations
 
 ---
 
-📌 **Pro Tip**: Use `termux-wake-lock` to prevent sleep during long sessions!
+## 🧠 Model Catalog
 
-📅 **Last Updated**: 2023-11-15  
-✉️ **Support**: Open GitHub Issues for assistance
+### 🔍 Available Models
+| Model ID | Provider | Parameters | Best For |
+|----------|----------|------------|----------|
+| `deepseek-r1` | Deepseek | 7B | General Q&A |
+| `qwen2.5-vl-32b` | Alibaba | 32B | Multimodal |
+| `rogue-rose` | Sophosympatheia | 103B | Technical analysis |
+| *[Full list...](#detailed-model-specs)* | | | |
+
+💡 *Tip:* Use `mistral-small` for fastest responses
+
+---
+
+## 🖥️ Usage Guide
+
+### 🏁 First Run
+1. Launch with `termux-ai`
+2. Navigate to:  
+   `Settings (2) → API Key (1)`  
+3. Enter your [OpenRouter key](https://openrouter.ai/keys)
+
+### 🗣️ Chat Session
+```
+[MAIN MENU]
+1. Start Chat Session  
+2. Settings  
+3. View History  
+4. Exit
+```
+- Type `exit` or `quit` to end session
+- Press `Ctrl+C` for emergency exit
+
+### ⚙️ Settings
+| Option | Description | Default |
+|--------|-------------|---------|
+| API Key | OpenRouter authentication | - |
+| Model Selection | Switch between 10 models | `deepseek-r1` |
+| Max Tokens | Response length limit | 800 |
+| Temperature | Creativity control (0.1-2.0) | 0.7 |
+
+---
+
+## 🔧 Troubleshooting
+
+### 🚨 Common Issues
+| Symptom | Solution |
+|---------|----------|
+| API errors | Verify key at [OpenRouter](https://openrouter.ai/keys) |
+| Model timeout | Switch to lighter model (`gemma-3-27b`) |
+| Blank responses | Check `debug.log` for errors |
+
+### 📜 Log Files
+```bash
+# View error logs
+cat ~/.config/termux_assistant/debug.log
+
+# Check history
+nl -ba ~/.config/termux_assistant/history
+```
+
+---
+
+## ❓ FAQ
+
+### ❔ How to update?
+```bash
+pkg upgrade termux-ai  # If installed via repo
+```
+*or*  
+```bash
+curl -sL https://is.gd/Termux_Ai | bash  # Fresh install
+```
+
+### ❔ Where is data stored?
+`~/.config/termux_assistant/`  
+- `config` - Settings
+- `history` - Chat logs
+- `api_key` - Encrypted credential
+
+### ❔ Can I use paid models?
+Yes - add funds to your OpenRouter account for GPT-4/Claude access
+
+---
+
+## ⚠️ Limitations
+- **No pipe input** (`echo "hi" | termux-ai`)
+- **No command arguments** (all settings in-menu)
+- **No background mode** (keep Termux open)
+
+---
+
+## 📌 Pro Tips
+1. Use `termux-wake-lock` for long sessions
+2. Clear history via `Settings → Clear History`
+3. Lower `max_tokens` on slow connections
+
+---
+
+🔗 **Official Repository**: [Anon4You/Termux-Ai](https://github.com/Anon4You/Termux-Ai)  
+📅 **Last Updated**: July 2024  
+🐞 **Report Issues**: [GitHub Issues](https://github.com/Anon4You/Termux-Ai/issues)
+
+---
+
+### Appendix: Detailed Model Specs
+| Model ID | Context Window | Supported Languages | Rate Limits |
+|----------|---------------|---------------------|-------------|
+| `deepseek-r1` | 4K | EN/CN/JP | 5 req/min |
+| `qwen2.5-vl-32b` | 8K | Multilingual | 3 req/min |
+| `rogue-rose` | 16K | EN/DE/FR | 1 req/min |
+
+---
